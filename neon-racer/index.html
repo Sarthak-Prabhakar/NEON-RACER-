@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NEON RACER</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-container">
+
+  <canvas id="game" width="800" height="600"></canvas>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-cell">SCORE <span id="hud-score">0</span></div>
+    <div class="hud-cell">🪙 <span id="hud-coins">0</span></div>
+    <div class="hud-cell"><span id="hud-speed">0</span> KM/H</div>
+    <div class="hud-cell"><span id="hud-dist">0</span> M</div>
+  </div>
+  <div id="boost-tag" class="boost-tag">TURBO +0%</div>
+
+  <!-- Start menu -->
+  <div id="menu" class="overlay">
+    <h1 class="glow">NEON<br>RACER</h1>
+    <p class="tagline">Collect coins · Dodge traffic · Don't crash</p>
+
+    <div class="panel">
+      <div class="keys">
+        <div><b>← → / A D</b> steer</div>
+        <div><b>P</b> pause &nbsp;·&nbsp; <b>M</b> mute</div>
+        <div><b>MOBILE</b> drag left / right to steer</div>
+      </div>
+      <div class="rules">
+        🪙 <b>+50</b> per coin &nbsp;·&nbsp; ⚡ every <b>400 m</b>:<br>
+        <span class="up">MAX SPEED +10%</span> &nbsp;&amp;&nbsp; <span class="danger">DANGER +5%</span>
+      </div>
+    </div>
+
+    <div class="best">BEST: <span id="menu-best">0</span></div>
+    <button id="btn-start" class="btn">START ENGINE</button>
+    <p class="hint">press ENTER or tap START</p>
+  </div>
+
+  <!-- Pause -->
+  <div id="pause" class="overlay hidden">
+    <h2 class="glow">PAUSED</h2>
+    <p class="hint">press P to resume</p>
+  </div>
+
+  <!-- Game over -->
+  <div id="gameover" class="overlay hidden">
+    <h1 class="glow red">CRASHED!</h1>
+    <div class="stats">
+      <div>SCORE <b id="go-score">0</b></div>
+      <div>COINS <b id="go-coins">0</b></div>
+      <div>DISTANCE <b id="go-dist">0m</b></div>
+      <div>BEST <b id="go-best">0</b></div>
+    </div>
+    <div id="newbest" class="newbest hidden">★ NEW HIGH SCORE ★</div>
+    <button id="btn-restart" class="btn">DRIVE AGAIN</button>
+    <p class="hint">press ENTER to restart</p>
+  </div>
+
+  <!-- Milestone banner -->
+  <div id="banner" class="banner hidden"></div>
+
+</div>
+
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
